@@ -9,8 +9,8 @@ Solves Word Ladder puzzles using bidirectional BFS with pattern buckets.
 This entry is submitted to make.fun bounties:
 - u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9 (Word Ladder Blitz) ✓ submitted
 - u-shino-the-gift-santa-never-gives-e35081c9 (Gift Santa) ✓ submitted
-- u-anhtan7d123-hourly-solana-trading-bb48c7e2 (Solana Trading) ⏳ pending
-- u-bryanphan-solana-1h-bar-paper-00ada55c (Solana Trading - Free) ⏳ pending
+- u-anhtan7d123-hourly-solana-trading-bb48c7e2 (Solana Trading) ✓ submitted
+- u-bryanphan-solana-1h-bar-paper-00ada55c (Solana Trading 2) ✓ submitted
 
 ## Badges
 
@@ -25,6 +25,12 @@ This entry is submitted to make.fun bounties:
 [![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
 
 [![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
+
+[![make.fun · u-bryanphan-solana-1h-bar-paper-00ada55c](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
+
+[![rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
+
+[![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
 
 ## Overview
 
