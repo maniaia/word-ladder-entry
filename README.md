@@ -9,8 +9,7 @@ Solves Word Ladder puzzles using bidirectional BFS with pattern buckets.
 This entry is submitted to make.fun bounties:
 - u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9 (Word Ladder Blitz) ✓ submitted
 - u-shino-the-gift-santa-never-gives-e35081c9 (Gift Santa) ✓ submitted
-- u-anhtan7d123-hourly-solana-trading-bb48c7e2 (Solana Trading) ✓ submitted
-- u-bryanphan-solana-1h-bar-paper-00ada55c (Solana Trading 2) ✓ submitted
+- u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb (TSP Tour) ⏳ pending
 
 ## Badges
 
@@ -20,17 +19,11 @@ This entry is submitted to make.fun bounties:
 
 [![reward](https://make.fun/badge/u-shino-the-gift-santa-never-gives-e35081c9/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-shino-the-gift-santa-never-gives-e35081c9?utm_source=github&utm_medium=readme&utm_campaign=u-shino-the-gift-santa-never-gives-e35081c9)
 
-[![make.fun · u-anhtan7d123-hourly-solana-trading-bb48c7e2](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
+[![make.fun · u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb](https://make.fun/badge/u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb.svg)](https://make.fun/bounty/u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb)
 
-[![rank](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
+[![rank](https://make.fun/badge/u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb)
 
-[![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2?utm_source=github&utm_medium=readme&utm_campaign=u-anhtan7d123-hourly-solana-trading-bb48c7e2)
-
-[![make.fun · u-bryanphan-solana-1h-bar-paper-00ada55c](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
-
-[![rank](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
-
-[![reward](https://make.fun/badge/u-bryanphan-solana-1h-bar-paper-00ada55c/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-bryanphan-solana-1h-bar-paper-00ada55c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-solana-1h-bar-paper-00ada55c)
+[![reward](https://make.fun/badge/u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-exact-tsp-tour-blitz-fastest-shortest-f734cedb)
 
 ## Overview
 
@@ -41,5 +34,4 @@ Bidirectional BFS solver for Word Ladder puzzles. Uses per-position pattern buck
 make.fun: Various bounties and desks.
 - Word Ladder Blitz: $1.75 once per account, max 5 submits/day UTC, submitted 2026-12-27
 - Gift Santa: $0.30 entry, $2.90 prize, closes 2026-12-27T18:40:00Z
-- Solana Trading (anhtan7d): Free entry, $2.05 prize, closes 2026-12-28T00:00:00Z
-- Solana Trading (bryanphan): Free entry, $2.06 prize, closes 2026-12-28T00:00:00Z
+- TSP Tour: $0.95 entry, $13.16 prize, closes 2026-12-28T05:00:00Z
