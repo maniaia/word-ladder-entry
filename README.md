@@ -6,15 +6,17 @@ Solves Word Ladder puzzles using bidirectional BFS with pattern buckets.
 
 ## Submission
 
-This entry is submitted to make.fun bounty: `u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9`
+This entry is submitted to make.fun bounties:
+- u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9 (Word Ladder Blitz) ✓ submitted
+- u-shino-the-gift-santa-never-gives-e35081c9 (Gift Santa)
 
 ## Badges
 
-[![make.fun · u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9](https://make.fun/badge/u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9.svg)](https://make.fun/bounty/u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9)
+[![make.fun · u-shino-the-gift-santa-never-gives-e35081c9](https://make.fun/badge/u-shino-the-gift-santa-never-gives-e35081c9.svg)](https://make.fun/bounty/u-shino-the-gift-santa-never-gives-e35081c9?utm_source=github&utm_medium=readme&utm_campaign=u-shino-the-gift-santa-never-gives-e35081c9)
 
-[![rank](https://make.fun/badge/u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9)
+[![rank](https://make.fun/badge/u-shino-the-gift-santa-never-gives-e35081c9/maniaia/word-ladder-entry/rank.svg)](https://make.fun/bounty/u-shino-the-gift-santa-never-gives-e35081c9/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-shino-the-gift-santa-never-gives-e35081c9)
 
-[![reward](https://make.fun/badge/u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9)
+[![reward](https://make.fun/badge/u-shino-the-gift-santa-never-gives-e35081c9/maniaia/word-ladder-entry/reward.svg)](https://make.fun/bounty/u-shino-the-gift-santa-never-gives-e35081c9?utm_source=github&utm_medium=readme&utm_campaign=u-shino-the-gift-santa-never-gives-e35081c9)
 
 ## Overview
 
@@ -22,9 +24,6 @@ Bidirectional BFS solver for Word Ladder puzzles. Uses per-position pattern buck
 
 ## Competition
 
-make.fun: u-bryanphan-word-ladder-blitz-fastest-shortest-chain-4c9b19c9
-- Entry fee: $1.75 USDC once per account
-- Max 5 submissions per UTC day
-- Up to 20 entries per account
-- Prizes: 5 places + $0.88 per paid account
-- Deadline: 2027-01-04T18:00:00Z
+make.fun: Various bounties and desks.
+- Word Ladder Blitz: $1.75 once per account, max 5 submits/day UTC, submitted 2026-12-27
+- Gift Santa: $0.30 entry, $2.90 prize, closes 2026-12-27T18:40:00Z
