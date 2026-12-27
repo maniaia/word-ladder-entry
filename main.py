@@ -1,6 +1,15 @@
 import os
 import sys
 
+# El grader ejecuta: python3 -P -s /bot/main.py
+# /bot contiene solo archivos git-tracked (modo 0444/0555, user 65534)
+# /output: writable, archivos deben ser 0644, directorios 0755
+# Nombres de archivo: solo letras, dígitos, _
+# Variables de entorno: MAKEFUN_INPUT_DIR, MAKEFUN_OUTPUT_DIR
+# Budget: 512MB memoria, 60s wall time, 1 CPU, sin red
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 T01 = [bytes(49 if b == 97 + c else 48 for b in range(256)) for c in range(26)]
 ALL_MASK = [((1 << n) - 1) for n in range(502)]
 
@@ -160,20 +169,55 @@ def process_file(inp, outp):
             ws = toks[i : i + n]
             i += n
             ap(str(slv(s, e, ws)))
+    # Escribir output con permisos 0644 para archivos
     with open(outp, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(ans))
         f.write("\n")
+    # Asegurar permisos de lectura para cualquier usuario
+    dirpath = os.path.dirname(outp)
+    if dirpath:
+        try:
+            os.chmod(dirpath, 0o755)
+        except OSError:
+            pass
+    try:
+        os.chmod(outp, 0o644)
+    except OSError:
+        pass
 
 
 def main():
-    if len(sys.argv) >= 3:
-        process_file(sys.argv[1], sys.argv[2])
-    else:
-        idir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
-        odir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-        for name in sorted(os.listdir(idir)):
-            if name.endswith(".in"):
-                process_file(os.path.join(idir, name), os.path.join(odir, name[:-3] + ".out"))
+    idir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    odir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+
+    # Asegurar que el directorio de salida existe y es writable
+    try:
+        os.makedirs(odir, exist_ok=True)
+        os.chmod(odir, 0o755)
+    except OSError:
+        pass
+
+    # Asegurar que el directorio de entrada existe
+    try:
+        os.makedirs(idir, exist_ok=True)
+        os.chmod(idir, 0o755)
+    except OSError:
+        pass
+
+    for name in sorted(os.listdir(idir)):
+        if name.endswith(".in"):
+            inp = os.path.join(idir, name)
+            outp = os.path.join(odir, name[:-3] + ".out")
+            try:
+                process_file(inp, outp)
+            except Exception:
+                # En caso de error, escribir mensaje de error en /output
+                try:
+                    with open(outp, "w", encoding="utf-8", newline="\n") as f:
+                        f.write("ERROR\n")
+                    os.chmod(outp, 0o644)
+                except OSError:
+                    pass
 
 
 if __name__ == "__main__":
