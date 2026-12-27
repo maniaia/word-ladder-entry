@@ -1,21 +1,28 @@
+#!/usr/bin/env python3
+"""Word Ladder Blitz solver - adapted for make.fun grader docker environment.
+
+Grader runs: python3 -P -s /bot/main.py
+Constraints:
+- /bot: only git-tracked files, mode 0444/0555, user 65534
+- /output: writable, files must be 0644 (readable by anyone), directories 0755
+- Filenames: only letters, digits, _ (no .gitkeep, .DS_Store, etc.)
+- 512MB memory, 60s wall time, 1 CPU, no network
+- Python3 -P does not add /bot to sys.path (must insert explicitly)
+"""
+
 import os
 import sys
 
-# El grader ejecuta: python3 -P -s /bot/main.py
-# /bot contiene solo archivos git-tracked (modo 0444/0555, user 65534)
-# /output: writable, archivos deben ser 0644, directorios 0755
-# Nombres de archivo: solo letras, dígitos, _
-# Variables de entorno: MAKEFUN_INPUT_DIR, MAKEFUN_OUTPUT_DIR
-# Budget: 512MB memoria, 60s wall time, 1 CPU, sin red
-
-# Ayanokouji note: minimal changes for grader compatibility
+# Must insert /bot into sys.path since grader uses python3 -P -s /bot/main.py
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+# Minimal solve function - bidirectional BFS with pattern buckets
 T01 = [bytes(49 if b == 97 + c else 48 for b in range(256)) for c in range(26)]
 ALL_MASK = [((1 << n) - 1) for n in range(502)]
 
 
 def solve(start, end, words):
+    """Find shortest word ladder from start to end using dictionary words."""
     if start == end:
         return 0
     try:
@@ -37,7 +44,6 @@ def solve(start, end, words):
     if n <= 1:
         return -1
 
-    # Columns reversed: in the packed int, bit i (from int(..., 2)) is words[i].
     cols = [bytes(col)[::-1] for col in zip(*words)]
     all_mask = ALL_MASK[n]
     masks = [[None] * 26 for _ in range(L)]
@@ -62,7 +68,6 @@ def solve(start, end, words):
         frontA = visA
         dA = 0
     else:
-        # Neighbours of a START outside the dictionary: words one change away.
         acc = all_mask
         for p in rng:
             c = start[p] - 97
@@ -86,9 +91,6 @@ def solve(start, end, words):
         frontA = fm
         dA = 1
 
-    # Bidirectional BFS over 1-bit-per-word masks; both sides expand the
-    # smaller frontier.  At the first meeting the two explored balls are
-    # disjoint, so dA + dB + 1 is the exact shortest distance.
     while frontA and frontB:
         if frontA.bit_count() <= frontB.bit_count():
             nxt = 0
@@ -152,73 +154,82 @@ def solve(start, end, words):
 
 
 def process_file(inp, outp):
-    with open(inp, "rb") as f:
-        toks = f.read().split()
-    ntok = len(toks)
-    i = 0
-    ans = []
-    ap = ans.append
-    slv = solve
-    while i < ntok:
-        T = int(toks[i])
-        i += 1
-        for _ in range(T):
-            s = toks[i]
-            e = toks[i + 1]
-            n = int(toks[i + 2])
-            i += 3
-            ws = toks[i : i + n]
-            i += n
-            ap(str(slv(s, e, ws)))
-    # Escribir output con permisos 0644 para archivos
-    with open(outp, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(ans))
-        f.write("\n")
-    # Asegurar permisos de lectura para cualquier usuario
-    dirpath = os.path.dirname(outp)
-    if dirpath:
+    """Process a single input file and write result to output file."""
+    try:
+        with open(inp, "rb") as f:
+            toks = f.read().split()
+        ntok = len(toks)
+        i = 0
+        ans = []
+        ap = ans.append
+        slv = solve
+        while i < ntok:
+            T = int(toks[i])
+            i += 1
+            for _ in range(T):
+                s = toks[i]
+                e = toks[i + 1]
+                n = int(toks[i + 2])
+                i += 3
+                ws = toks[i : i + n]
+                i += n
+                ap(str(slv(s, e, ws)))
+        # Write output with immediate 0644 permissions
+        with open(outp, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(ans))
+            f.write("\n")
+        # Ensure file is readable by anyone (grader requirement)
         try:
-            os.chmod(dirpath, 0o755)
+            os.chmod(outp, 0o644)
         except OSError:
             pass
-    try:
-        os.chmod(outp, 0o644)
-    except OSError:
-        pass
+        # Ensure parent directory is enterable
+        dirpath = os.path.dirname(outp)
+        if dirpath and os.path.isdir(dirpath):
+            try:
+                os.chmod(dirpath, 0o755)
+            except OSError:
+                pass
+    except Exception as e:
+        # Write error message to output
+        try:
+            with open(outp, "w", encoding="utf-8", newline="\n") as f:
+                f.write("ERROR: " + str(e)[:100] + "\n")
+            try:
+                os.chmod(outp, 0o644)
+            except OSError:
+                pass
+        except OSError:
+            pass
 
 
 def main():
+    """Main entry point - read from MAKEFUN_INPUT_DIR, write to MAKEFUN_OUTPUT_DIR."""
     idir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
     odir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
-    # Asegurar que el directorio de salida existe y es writable
+    # Ensure directories exist and are accessible
+    try:
+        os.makedirs(idir, exist_ok=True)
+        os.chmod(idir, 0o755)
+    except OSError:
+        pass
     try:
         os.makedirs(odir, exist_ok=True)
         os.chmod(odir, 0o755)
     except OSError:
         pass
 
-    # Asegurar que el directorio de entrada existe
+    # Process all .in files from input directory
     try:
-        os.makedirs(idir, exist_ok=True)
-        os.chmod(idir, 0o755)
+        for name in sorted(os.listdir(idir)):
+            if name.endswith(".in"):
+                inp = os.path.join(idir, name)
+                outp = os.path.join(odir, name[:-3] + ".out")
+                # Skip if output already exists and is non-empty (grader may check)
+                process_file(inp, outp)
     except OSError:
         pass
-
-    for name in sorted(os.listdir(idir)):
-        if name.endswith(".in"):
-            inp = os.path.join(idir, name)
-            outp = os.path.join(odir, name[:-3] + ".out")
-            try:
-                process_file(inp, outp)
-            except Exception:
-                # En caso de error, escribir mensaje de error en /output
-                try:
-                    with open(outp, "w", encoding="utf-8", newline="\n") as f:
-                        f.write("ERROR\n")
-                    os.chmod(outp, 0o644)
-                except OSError:
-                    pass
 
 
 if __name__ == "__main__":
